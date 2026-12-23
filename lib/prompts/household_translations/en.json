@@ -1,0 +1,30 @@
+{
+  "employment": {
+    "Ich arbeite hauptsächlich von zu Hause aus": "Working from home",
+    "Führungsposition / Management": "Management/Leadership",
+    "Hausarbeit / Haushalt führend": "Homemaker",
+    "Büroangestellte:r": "Office worker",
+    "Teilzeit beschäftigt": "Part-time employed",
+    "Fachkraft / qualifizierter Beruf": "Skilled professional",
+    "Öffentlicher Dienst": "Public sector",
+    "Im Ruhestand": "Retired",
+    "Selbstständig": "Self-employed",
+    "Einzelhandelsmitarbeiter:in": "Retail worker",
+    "Handwerkliche oder körperliche Arbeit": "Manual/craft work",
+    "Student:in / Schüler:in": "Student",
+    "Arbeitslos": "Unemployed"
+  },
+  "professional_field": {
+    "IT, Software oder Telekommunikation": "IT, Software or Telecommunications",
+    "Einzelhandel, E-Commerce oder Vertrieb": "Retail, E-Commerce or Sales",
+    "Finanzen, Versicherungen oder Rechtswesen": "Finance, Insurance or Legal",
+    "Bildung oder Forschung": "Education or Research",
+    "Gesundheitswesen oder soziale Dienste": "Healthcare or Social Services",
+    "Öffentlicher Dienst oder Non-Profit": "Public Service or Non-Profit",
+    "Industrie, Ingenieurwesen oder Bau": "Industry, Engineering or Construction",
+    "Gastronomie, Tourismus oder Hotellerie": "Hospitality, Tourism or Hotel",
+    "Medien, Marketing, Design oder Kreativbereich": "Media, Marketing, Design or Creative",
+    "Ich bin Student:in (noch kein Hauptfeld)": "Student (no main field yet)"
+  }
+}
+

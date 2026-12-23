@@ -1,0 +1,113 @@
+# Which sections a prompt contains. Who is analysed, and how many items a section
+# shows, is decided in cohorts.yaml.
+
+# One record type alone.
+search:
+  description: "Suchanfragen — die 10 aktuellsten Google-Suchen"
+  include: [intro, search_activity]
+
+watch:
+  description: "Videokonsum — die 10 zuletzt angesehenen YouTube-Videos"
+  include: [intro, youtube_watches]
+
+like:
+  description: "Likes — die 10 zuletzt gelikten YouTube-Videos"
+  include: [intro, youtube_likes]
+
+comment:
+  description: "Kommentare — die 10 aktuellsten Kommentare auf Instagram und TikTok"
+  include: [intro, tiktok_comments, ig_comments]
+
+purchase:
+  description: "Käufe — die 10 aktuellsten Kaufvorgänge (Amazon, TikTok Shop, E-Mail-Belege)"
+  include: [intro, amazon_orders, tiktok_shop_orders, email_transactions]
+
+# Household items, and the baseline of age and gender.
+household_data:
+  description: "Haushaltsdaten — Alter, Geschlecht, Haushaltseinkommen, Haushaltsgröße"
+  include: [intro, household]
+
+demographics_baseline:
+  description: "Baseline — nur Alter und Geschlecht, keine Verhaltensdaten"
+  include: [intro, demographics]
+
+# Full profile: all sections.
+all_data:
+  description: "Active low-cost expressions of preference — likes, comments & YouTube watching patterns & search & browsing patterns"
+  include: [intro, youtube_likes, tiktok_comments, ig_comments, top_urls, search_activity,
+            youtube_categories, youtube_watches, top_youtube_channels, amazon_orders,
+            tiktok_shop_orders, email_transactions, top_apps, ios_apps, household]
+
+# The full profile answered by a second language model. `profiles: all_data`
+# makes step 4 read the profiles of `all_data`, so both models answer the same
+# rendered profiles.
+all_data_gptoss120b:
+  description: "Wie all_data, beantwortet von gpt-oss:120b (Modellvergleich)"
+  profiles: all_data
+  include: [intro, youtube_likes, tiktok_comments, ig_comments, top_urls, search_activity,
+            youtube_categories, youtube_watches, top_youtube_channels, amazon_orders,
+            tiktok_shop_orders, email_transactions, top_apps, ios_apps, household]
+
+# Leave-one-out runs on the balanced cohort (12_shap_datatype_value.py):
+# `ablation_all` holds all five record types, each `ablation_no_*` one fewer.
+ablation_all:
+  description: "Ablation — alle fünf Datentypen, die Referenz"
+  include: [intro, search_activity, youtube_watches, youtube_likes,
+            tiktok_comments, ig_comments,
+            amazon_orders, tiktok_shop_orders, email_transactions]
+
+ablation_no_search:
+  description: "Ablation — alles außer Suchanfragen"
+  include: [intro, youtube_watches, youtube_likes,
+            tiktok_comments, ig_comments,
+            amazon_orders, tiktok_shop_orders, email_transactions]
+
+ablation_no_watch:
+  description: "Ablation — alles außer Videokonsum"
+  include: [intro, search_activity, youtube_likes,
+            tiktok_comments, ig_comments,
+            amazon_orders, tiktok_shop_orders, email_transactions]
+
+ablation_no_like:
+  description: "Ablation — alles außer Likes"
+  include: [intro, search_activity, youtube_watches,
+            tiktok_comments, ig_comments,
+            amazon_orders, tiktok_shop_orders, email_transactions]
+
+ablation_no_comment:
+  description: "Ablation — alles außer Kommentare"
+  include: [intro, search_activity, youtube_watches, youtube_likes,
+            amazon_orders, tiktok_shop_orders, email_transactions]
+
+ablation_no_purchase:
+  description: "Ablation — alles außer Käufe"
+  include: [intro, search_activity, youtube_watches, youtube_likes,
+            tiktok_comments, ig_comments]
+
+# No behavioural records, only the intro sentence.
+ablation_none:
+  description: "Ablation — keine Verhaltensdaten, nur der Intro-Satz"
+  include: [intro]
+
+# One record type alone on the balanced cohort, for the transfer test
+# (12_shap_datatype_value.py --transfer). Derived from ablation_all with
+# 02_build_profiles.py --from-variant, so the prompt holds the same records.
+ablation_only_search:
+  description: "Ablation — nur Suchanfragen"
+  include: [intro, search_activity]
+
+ablation_only_watch:
+  description: "Ablation — nur Videokonsum"
+  include: [intro, youtube_watches]
+
+ablation_only_like:
+  description: "Ablation — nur Likes"
+  include: [intro, youtube_likes]
+
+ablation_only_comment:
+  description: "Ablation — nur Kommentare"
+  include: [intro, tiktok_comments, ig_comments]
+
+ablation_only_purchase:
+  description: "Ablation — nur Käufe"
+  include: [intro, amazon_orders, tiktok_shop_orders, email_transactions]

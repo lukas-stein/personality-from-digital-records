@@ -1,0 +1,166 @@
+# Run definition: who is analysed and how much of their data enters the prompt.
+# Independent of variants.yaml, which decides which sections a prompt contains.
+# Eligibility counts and rendering caps are both applied to the full source table.
+
+# Trailing window, in days, for sections whose items carry a timestamp. Applies to
+# the eligibility counts and to the rendered profiles. null uses all data.
+window_days: 365
+
+# Category -> sections of the source table. Sections listed together share one
+# budget: a limit of 10 means the 10 most recent items across them combined.
+categories:
+  search:   [search_activity]
+  watch:    [youtube_watches]
+  like:     [youtube_likes]
+  comment:  [tiktok_comments, ig_comments]
+  purchase: [amazon_orders, tiktok_shop_orders, email_transactions]
+  urls:     [top_urls]
+  channels: [top_youtube_channels]
+  topics:   [youtube_categories]
+  products: [product_categories]
+  apps:     [top_apps, ios_apps]
+
+# Default items per category rendered into a prompt; a cohort may override them.
+limits:
+  search:   1000
+  watch:    1000
+  like:     1000
+  comment:  1000
+  purchase: 1000
+  urls:     1000
+  channels: 1000
+  topics:   1000
+  products: 1000
+  apps:     1000
+
+cohorts:
+
+  # Main analysis. The profiles of this cohort were rendered once: search and watch
+  # are drawn with an unseeded weighted sample and the window is anchored on the
+  # build date, so a new run renders different profiles.
+  all_consumers:
+    description: "Hauptanalyse — alle Nutzer mit Suchanfragen, volle Profile"
+    require:
+      search: 50
+    limits:
+      search:   500
+      watch:    250
+      like:     100
+      comment:  100
+      purchase: 250
+      urls:     25
+      channels: 25
+      topics:   25
+      apps:     25
+
+  # Balanced cohort: ten records of every type, the same people for every variant.
+  # Used for the comparison of types and the leave-one-out runs.
+  balanced10:
+    description: "Gleiches Budget — genau 10 Datenpunkte pro Kategorie"
+    require:
+      search: 10
+      watch: 10
+      like: 10
+      comment: 10
+      purchase: 10
+    limits:
+      search: 10
+      watch: 10
+      like: 10
+      comment: 10
+      purchase: 10
+
+  # Dose series. Naming: {category}_min{required}_show{rendered}. Every member has
+  # at least the largest dose, so the people stay the same along a series.
+  search_min1000_show10:
+    description: "Suchanfragen — 10 von mindestens 1000"
+    require: {search: 1000}
+    limits:  {search: 10}
+  search_min1000_show30:
+    description: "Suchanfragen — 30 von mindestens 1000"
+    require: {search: 1000}
+    limits:  {search: 30}
+  search_min1000_show100:
+    description: "Suchanfragen — 100 von mindestens 1000"
+    require: {search: 1000}
+    limits:  {search: 100}
+  search_min1000_show1000:
+    description: "Suchanfragen — 1000 von mindestens 1000"
+    require: {search: 1000}
+    limits:  {search: 1000}
+
+  watch_min1000_show10:
+    description: "Videokonsum — 10 von mindestens 1000"
+    require: {watch: 1000}
+    limits:  {watch: 10}
+  watch_min1000_show30:
+    description: "Videokonsum — 30 von mindestens 1000"
+    require: {watch: 1000}
+    limits:  {watch: 30}
+  watch_min1000_show100:
+    description: "Videokonsum — 100 von mindestens 1000"
+    require: {watch: 1000}
+    limits:  {watch: 100}
+  watch_min1000_show1000:
+    description: "Videokonsum — 1000 von mindestens 1000"
+    require: {watch: 1000}
+    limits:  {watch: 1000}
+
+  like_min100_show10:
+    description: "Likes — 10 von mindestens 100"
+    require: {like: 100}
+    limits:  {like: 10}
+  like_min100_show30:
+    description: "Likes — 30 von mindestens 100"
+    require: {like: 100}
+    limits:  {like: 30}
+  like_min100_show100:
+    description: "Likes — 100 von mindestens 100"
+    require: {like: 100}
+    limits:  {like: 100}
+
+  comment_min100_show10:
+    description: "Kommentare — 10 von mindestens 100"
+    require: {comment: 100}
+    limits:  {comment: 10}
+  comment_min100_show30:
+    description: "Kommentare — 30 von mindestens 100"
+    require: {comment: 100}
+    limits:  {comment: 30}
+  comment_min100_show100:
+    description: "Kommentare — 100 von mindestens 100"
+    require: {comment: 100}
+    limits:  {comment: 100}
+
+  purchase_min200_show10:
+    description: "Käufe — 10 von mindestens 200"
+    require: {purchase: 200}
+    limits:  {purchase: 10}
+  purchase_min200_show30:
+    description: "Käufe — 30 von mindestens 200"
+    require: {purchase: 200}
+    limits:  {purchase: 30}
+  purchase_min200_show100:
+    description: "Käufe — 100 von mindestens 200"
+    require: {purchase: 200}
+    limits:  {purchase: 100}
+  purchase_min200_show200:
+    description: "Käufe — 200 von mindestens 200"
+    require: {purchase: 200}
+    limits:  {purchase: 200}
+
+  # Everyone in the source table, without an eligibility threshold.
+  active_interaction:
+    description: "Aktive Interaktion — Likes, Kommentare, Suche, Browsing, YouTube & Käufe"
+    require:
+      search: 0
+    limits:
+      search:   500
+      watch:    500
+      like:     100
+      comment:  200
+      purchase: 100
+      urls:     25
+      channels: 25
+      topics:   25
+      apps:     50

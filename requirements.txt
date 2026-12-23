@@ -1,0 +1,13 @@
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+joblib
+threadpoolctl
+matplotlib
+Pillow
+PyYAML
+python-dotenv
+tqdm
+ollama
